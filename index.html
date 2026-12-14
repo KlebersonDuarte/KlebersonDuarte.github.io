@@ -3,138 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kleberson Duarte · sistemas, segurança e IA</title>
-  <meta name="description" content="Portfólio de Kleberson Duarte: back-end, segurança de redes e inteligência artificial.">
-  <meta name="theme-color" content="#0B0F14">
+  <title>kleberson duarte // segurança, redes e back-end</title>
+  <meta name="description" content="Kleberson Duarte: segurança defensiva, análise de redes e back-end seguro.">
+  <meta name="theme-color" content="#050607">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="nav">
-    <a class="logo" href="#topo" aria-label="Início">kd<span>.</span></a>
+  <header class="statusbar">
+    <a class="brand" href="#topo">kd<span>@</span>sec-lab</a>
     <nav aria-label="Seções">
-      <a href="#sobre">sobre</a>
-      <a href="#projetos">projetos</a>
-      <a href="#terminal">terminal</a>
+      <a href="#whoami">whoami</a>
+      <a href="#arsenal">arsenal</a>
+      <a href="#ops">projetos</a>
+      <a href="#shell">shell</a>
       <a href="#contato">contato</a>
     </nav>
+    <div class="meta" aria-hidden="true"><span class="led"></span> online · sbc/sp · up <span id="uptime">00:00:00</span></div>
   </header>
 
   <main id="conteudo">
     <section class="hero" id="topo">
-      <div class="hero-text">
-        <p class="tag">// são bernardo do campo · sp</p>
-        <h1>Kleberson Duarte<span class="dot">.</span></h1>
-        <p class="rotator" aria-live="polite"><span>▸</span> <span id="phrase">construo APIs que não deixam o saldo ficar negativo</span><span class="caret">_</span></p>
-        <p class="lead">Eu gosto de abrir as coisas para ver como funcionam por dentro: a transação que segura dois saques ao mesmo tempo, o pacote que passa pela rede, a conta que faz uma rede neural aprender.</p>
-        <div class="cta">
-          <a class="btn" href="#projetos">ver projetos</a>
-          <a class="btn ghost" href="#contato">falar comigo</a>
-        </div>
-      </div>
-
-      <svg class="radar" viewBox="0 0 300 300" aria-hidden="true">
-        <defs>
-          <linearGradient id="beam" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stop-color="#A3E635" stop-opacity=".5"/><stop offset="1" stop-color="#A3E635" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <circle cx="150" cy="150" r="140" class="ring"/>
-        <circle cx="150" cy="150" r="95" class="ring"/>
-        <circle cx="150" cy="150" r="50" class="ring"/>
-        <path d="M10 150H290M150 10V290" class="ring"/>
-        <path class="sweep" d="M150 150L290 150A140 140 0 0 0 249 51Z" fill="url(#beam)"/>
-        <g class="edges">
-          <line x1="95" y1="85" x2="130" y2="140"/><line x1="60" y1="195" x2="130" y2="140"/>
-          <line x1="130" y1="140" x2="215" y2="105"/><line x1="130" y1="140" x2="195" y2="225"/>
-          <line x1="215" y1="105" x2="255" y2="170"/><line x1="195" y1="225" x2="255" y2="170"/>
-          <line x1="60" y1="195" x2="195" y2="225"/>
-        </g>
-        <g class="nodes">
-          <circle cx="255" cy="170" r="6" style="--d:.2s"/><circle cx="195" cy="225" r="6" style="--d:.7s"/>
-          <circle cx="60" cy="195" r="6" style="--d:1.7s"/><circle cx="130" cy="140" r="7" style="--d:2.3s"/>
-          <circle cx="95" cy="85" r="6" style="--d:2.6s"/><circle cx="215" cy="105" r="6" style="--d:3.6s"/>
-        </g>
-        <g class="labels">
-          <text x="263" y="188">sql</text><text x="203" y="244">jwt</text><text x="22" y="214">pcap</text>
-          <text x="112" y="126">api</text><text x="60" y="76">tls</text><text x="224" y="96">rnn</text>
-        </g>
-      </svg>
-    </section>
-
-    <section id="sobre" class="section">
-      <h2><span>01</span> o que eu faço</h2>
-      <div class="cards">
-        <article class="card">
-          <div class="icon">⚙️</div>
-          <h3>Sistemas e back-end</h3>
-          <p>APIs em Java/Spring Boot, Python/FastAPI, Node.js e PHP. Gosto das regras que não podem falhar: dinheiro, agenda, login.</p>
-        </article>
-        <article class="card">
-          <div class="icon">🛡️</div>
-          <h3>Segurança e redes</h3>
-          <p>Varredura de portas, certificados TLS, análise de pacotes e servidores Linux endurecidos por código.</p>
-        </article>
-        <article class="card">
-          <div class="icon">🧠</div>
-          <h3>Inteligência artificial</h3>
-          <p>Redes neurais, RNN e aprendizado por reforço escritos à mão, para entender a matemática antes das bibliotecas.</p>
-        </article>
-      </div>
-
-      <div class="stack" aria-label="Tecnologias">
-        <span>Java</span><span>Spring Boot</span><span>Python</span><span>FastAPI</span><span>Node.js</span><span>Express</span>
-        <span>PHP</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Android</span><span>React Native</span>
-        <span>PostgreSQL</span><span>MySQL</span><span>Docker</span><span>GitHub Actions</span><span>Linux</span><span>Ansible</span>
-        <span>Nginx</span><span>scapy</span><span>asyncio</span><span>pytest</span><span>JUnit</span><span>C++</span>
+      <pre class="boot" id="boot" aria-hidden="true"></pre>
+      <h1><span class="prompt">&gt;</span> kleberson duarte<span class="cursor">_</span></h1>
+      <p class="role">segurança defensiva <i>/</i> análise de redes <i>/</i> back-end seguro</p>
+      <p class="lead">Eu quebro as coisas para entender como elas falham: pacotes, portas, tokens, transações. Depois escrevo o código que impede a falha e o teste que prova que ela não volta.</p>
+      <div class="actions">
+        <a class="btn" href="#ops">./ver-projetos</a>
+        <a class="btn ghost" href="https://github.com/KlebersonDuarte" target="_blank" rel="noopener">github ↗</a>
       </div>
     </section>
 
-    <section id="projetos" class="section">
-      <h2><span>02</span> projetos</h2>
+    <section class="panel" id="whoami">
+      <h2 data-n="01">whoami</h2>
+      <div class="cols">
+        <p>Desenvolvedor de São Bernardo do Campo/SP. Meu foco é <b>segurança</b>: entender o tráfego de uma rede, endurecer um servidor Linux, encontrar a falha numa API antes de alguém de fora.</p>
+        <p>Escrevo minhas próprias ferramentas em Python para aprender o protocolo por dentro, e construo back-ends em Java, Python e Node.js tratando autenticação, concorrência e validação como parte do produto.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>foco</dt><dd>blue team · netsec · appsec</dd></div>
+        <div><dt>ferramentas próprias</dt><dd>scanner de portas, auditor TLS, analisador de pcap</dd></div>
+        <div><dt>regra</dt><dd>sem teste, não está pronto</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel" id="arsenal">
+      <h2 data-n="02">arsenal</h2>
+      <div class="arsenal">
+        <div><h3>redes &amp; análise</h3><ul><li>TCP/IP, DNS, ARP, TLS</li><li>scapy · Wireshark · Nmap</li><li>varredura e descoberta de hosts</li><li>detecção em capturas .pcap</li></ul></div>
+        <div><h3>hardening &amp; infra</h3><ul><li>Linux (Ubuntu) · Kali</li><li>SSH, firewall, fail2ban, auditd</li><li>Ansible · Docker · Nginx</li><li>GitHub Actions (CI)</li></ul></div>
+        <div><h3>appsec &amp; back-end</h3><ul><li>JWT, bcrypt, cookies HttpOnly</li><li>rate limit · headers de segurança</li><li>Spring Boot · FastAPI · Express</li><li>PostgreSQL · MySQL</li></ul></div>
+        <div><h3>linguagens</h3><ul><li>Python (asyncio)</li><li>Java · TypeScript · JavaScript</li><li>PHP · C# · C/C++</li><li>Bash · PowerShell · SQL</li></ul></div>
+      </div>
+    </section>
+
+    <section class="panel" id="ops">
+      <h2 data-n="03">projetos</h2>
       <div class="filters" role="group" aria-label="Filtrar projetos">
-        <button class="active" data-filter="all">todos</button>
-        <button data-filter="backend">back-end</button>
-        <button data-filter="security">segurança</button>
-        <button data-filter="ai">IA</button>
-        <button data-filter="team">em equipe</button>
-        <button data-filter="other">outros</button>
+        <button class="active" data-filter="all" aria-pressed="true">all</button>
+        <button data-filter="net" aria-pressed="false">netsec</button>
+        <button data-filter="app" aria-pressed="false">appsec</button>
+        <button data-filter="infra" aria-pressed="false">infra</button>
+        <button data-filter="dev" aria-pressed="false">back-end</button>
+        <button data-filter="ml" aria-pressed="false">ml</button>
+        <button data-filter="team" aria-pressed="false">equipe</button>
       </div>
-      <div class="projects" id="projects"></div>
-      <p class="note">Boa parte dos repositórios está privada enquanto termino a documentação. Posso mostrar o código numa conversa.</p>
+      <ol class="ops" id="projects"></ol>
+      <p class="note">// repositórios marcados como <span class="tag priv">privado</span> estão fechados enquanto termino a documentação. Mostro o código numa conversa.</p>
     </section>
 
-    <section id="terminal" class="section">
-      <h2><span>03</span> terminal</h2>
-      <p class="muted">Digite <code>help</code> e aperte Enter.</p>
+    <section class="panel" id="shell">
+      <h2 data-n="04">shell</h2>
       <div class="term" id="term">
-        <div class="term-bar"><i></i><i></i><i></i><span>kleberson@portfolio: ~</span></div>
         <div class="term-out" id="term-out" aria-live="polite"></div>
         <form class="term-in" id="term-form" autocomplete="off">
-          <label for="term-input">kleberson@portfolio:~$</label>
-          <input id="term-input" spellcheck="false" aria-label="Comando">
+          <label for="term-input">guest@kd:~$</label>
+          <input id="term-input" spellcheck="false" aria-label="Comando do terminal">
         </form>
       </div>
     </section>
 
-    <section id="contato" class="section contact">
-      <img src="assets/copobot.svg" width="180" height="164" alt="copobot, um robozinho acenando">
-      <div>
-        <h2><span>04</span> bora conversar?</h2>
-        <p>Quer falar sobre um projeto, uma vaga ou só trocar ideia sobre código? Me chama.</p>
-        <div class="cta">
-          <a class="btn" href="mailto:klebersonduartesantos39@gmail.com">e-mail</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/klebersonduarte" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn ghost" href="https://github.com/KlebersonDuarte" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
+    <section class="panel" id="contato">
+      <h2 data-n="05">contato</h2>
+      <pre class="contact">$ contact --list
+  email     <a href="mailto:klebersonduartesantos39@gmail.com">klebersonduartesantos39@gmail.com</a>
+  linkedin  <a href="https://www.linkedin.com/in/klebersonduarte" target="_blank" rel="noopener">linkedin.com/in/klebersonduarte</a>
+  github    <a href="https://github.com/KlebersonDuarte" target="_blank" rel="noopener">github.com/KlebersonDuarte</a></pre>
     </section>
   </main>
 
   <footer class="footer">
-    <code>while (true) { entender(); quebrar(); consertar(); testar(); }</code>
+    <span>© kleberson duarte</span><span>sha256: <span id="hash">--</span></span>
   </footer>
 
   <script src="script.js"></script>
