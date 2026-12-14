@@ -22,7 +22,6 @@ const PROJECTS = [
     text: "API de agendamentos com horários de trabalho e cálculo de horários livres.",
     proof: "10 requisições simultâneas, só 1 vence (índice único parcial) · 42 testes" },
   { id: "DEV-03", name: "ShortURL", cat: "dev", label: "back-end", stack: "node.js · next.js · postgresql",
-    repo: "https://github.com/KlebersonDuarte/ShortURL",
     text: "Encurtador de links com validação de URL e front-end em Next.js.",
     proof: "helmet, rate limit e CI que sobe a stack inteira em Docker" },
   { id: "DEV-04", name: "weather-currency-api", cat: "dev", label: "back-end", stack: "node.js · express · zod",
