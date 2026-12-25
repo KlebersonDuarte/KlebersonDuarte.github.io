@@ -191,8 +191,8 @@ async function start() {
   byId("query").addEventListener("input", (event) => { state.query = event.target.value; renderLines(); });
   addEventListener("hashchange", openFromAddress);
 
-  const curated = await getJson("content/curated.json").catch(() => ({ hidden: [OWNER, `${OWNER}.github.io`], projects: {}, team: [] }));
-  const saved = await getJson("data/projects.json").catch(() => null);
+  const curated = await getJson("content/curated.json", { cache: "no-cache" }).catch(() => ({ hidden: [OWNER, `${OWNER}.github.io`], projects: {}, team: [] }));
+  const saved = await getJson("data/projects.json", { cache: "no-cache" }).catch(() => null);
   if (saved) {
     show(saved.projects, curated);
     byId("source").textContent = `Os projetos vêm direto do GitHub. Última leitura em ${formatDate(saved.generatedAt)}.`;
