@@ -18,7 +18,8 @@ function geometry(width) {
     const leave = hub + (wide ? 46 : 18);
     const start = hub - 46;
     const incoming = wide ? `M-12 ${outer}H${Math.max(-12, start - reach)}L${start} ${joined}` : `M-12 ${joined}`;
-    return { ...line, hub, center, joined, outer, first: leave + reach, path: `${incoming}H${leave}L${leave + reach} ${outer}H${width + 12}` };
+    const out = `${incoming}H${leave}L${leave + reach} ${outer}H`;
+    return { ...line, hub, center, joined, outer, first: leave + reach, path: `${out}${width + 12}`, ride: `${out}${wide ? width - LABEL_SPACE - 28 : width + 12}` };
   });
 }
 
@@ -82,7 +83,7 @@ export function createMap(container, choose) {
       rows.map((row) => drawLine(row, current, width, choose)), svg("g", { class: "traffic", "aria-hidden": "true" }, trains, threat), hub(rows)));
     if (!moving) return;
 
-    rows.forEach((row, index) => run(trains[index], row.path,
+    rows.forEach((row, index) => run(trains[index], row.ride,
       [{ offsetDistance: "0%", opacity: 0 }, { offsetDistance: "4%", opacity: 1, offset: 0.06 }, { offsetDistance: "96%", opacity: 1, offset: 0.94 }, { offsetDistance: "100%", opacity: 0 }],
       { duration: 9000 + ((index * 1700) % 5200), delay: -index * 2300, easing: "linear" }));
 
