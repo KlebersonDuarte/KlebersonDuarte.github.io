@@ -1,0 +1,47 @@
+{
+  "stack": [
+    ["backend", { "pt": "Linguagens", "en": "Languages" }, ["Java", "C#", "Python", "TypeScript", "JavaScript", "PHP", "Go", "Rust", "C++", "Kotlin", "Dart", "SQL"]],
+    ["backend", { "pt": "Back-end", "en": "Back-end" }, ["Spring Boot", ".NET", "NestJS", "Node.js", "FastAPI", "Kafka", "RabbitMQ"]],
+    ["fullstack", { "pt": "Front-end e mobile", "en": "Front-end and mobile" }, ["React", "Next.js", "Angular", "Tailwind CSS", "Flutter", "React Native", "Android"]],
+    ["sistemas", { "pt": "Bancos de dados", "en": "Databases" }, ["PostgreSQL", "SQL Server", "MySQL", "Redis", "pgvector", "Firebase"]],
+    ["nuvem", { "pt": "Nuvem e infraestrutura", "en": "Cloud and infrastructure" }, ["Azure", "Google Cloud", "Docker", "Kubernetes", "GitHub Actions", "Linux", "Ansible", "Nginx", "Apache"]],
+    ["ia", { "pt": "Inteligência artificial", "en": "Artificial intelligence" }, ["LangGraph", "MCP", "RAG", "Ollama", "PyTorch", "scikit-learn", "MLflow"]],
+    ["seguranca", { "pt": "Segurança", "en": "Security" }, ["Kali Linux", "Nmap", "Wireshark", "Scapy", "Semgrep", "Keycloak", "JWT", "OWASP Top 10"]]
+  ],
+  "pt": {
+    "lang": "pt-BR", "locale": "pt_BR", "path": "/", "shareImage": "/assets/share.png",
+    "title": "Kleberson Duarte, desenvolvedor full stack",
+    "description": "Projetos de Kleberson Duarte em full stack, back-end, segurança, inteligência artificial e nuvem, em um mapa que se atualiza sozinho.",
+    "shareText": "Cada linha é uma área, cada estação é um projeto público.",
+    "skip": "Pular para os projetos", "navLabel": "Seções", "languageLabel": "Idioma",
+    "projects": "Projetos", "technologies": "Tecnologias", "terminal": "Terminal", "contact": "Contato",
+    "headline": "Sou Kleberson, desenvolvedor full stack.",
+    "intro": "Faço o sistema inteiro: site, aplicativo, back-end e nuvem, com projetos também em segurança e inteligência artificial. Neste mapa, cada linha é uma área e cada estação é um projeto.",
+    "seeProjects": "Ver projetos",
+    "searchLabel": "Procurar por nome, tecnologia ou assunto", "searchExample": "Kafka, Flutter, agente de IA", "chooseLine": "Escolher uma linha",
+    "noScript": "Os projetos aparecem com JavaScript ligado. Todos estão também em",
+    "stackHint": "Escolha uma tecnologia com número para ver os projetos que a usam.",
+    "studies": "Tenho formação técnica em Desenvolvimento de Sistemas e estudo para as certificações da Azure e do Google Cloud.",
+    "terminalTitle": "Prefere digitar?", "terminalText": "O terminal conhece os mesmos projetos do mapa. Comece com <code>ajuda</code> e use Tab para completar.", "terminalOutput": "Saída do terminal", "visitor": "visitante",
+    "contactTitle": "Vamos conversar", "contactText": "Procuro uma vaga de desenvolvimento júnior e respondo por qualquer um destes caminhos.", "email": "E-mail", "copy": "Copiar",
+    "source": "Os projetos vêm direto do GitHub.", "privacy": "Sem cookies e sem rastreadores.", "siteCode": "Código do site"
+  },
+  "en": {
+    "lang": "en", "locale": "en_US", "path": "/en/", "shareImage": "/assets/share-en.png",
+    "title": "Kleberson Duarte, full-stack developer",
+    "description": "Projects by Kleberson Duarte in full stack, back-end, security, artificial intelligence and cloud, on a map that updates itself.",
+    "shareText": "Each line is an area, each station is a public project.",
+    "skip": "Skip to the projects", "navLabel": "Sections", "languageLabel": "Language",
+    "projects": "Projects", "technologies": "Technologies", "terminal": "Terminal", "contact": "Contact",
+    "headline": "I'm Kleberson, a <span class=\"whole\">full-stack</span> developer.",
+    "intro": "I build the whole system: website, mobile app, back-end and cloud, with projects in security and artificial intelligence too. On this map, each line is an area and each station is a project.",
+    "seeProjects": "See projects",
+    "searchLabel": "Search by name, technology or subject", "searchExample": "Kafka, Flutter, AI agent", "chooseLine": "Choose a line",
+    "noScript": "The projects need JavaScript to appear. All of them are also on",
+    "stackHint": "Choose a technology with a number to see the projects that use it.",
+    "studies": "I have a technical degree in Systems Development and I am studying for the Azure and Google Cloud certifications.",
+    "terminalTitle": "Prefer typing?", "terminalText": "The terminal knows the same projects as the map. Start with <code>help</code> and use Tab to complete.", "terminalOutput": "Terminal output", "visitor": "visitor",
+    "contactTitle": "Let's talk", "contactText": "I am looking for a junior developer position and I answer on any of these.", "email": "E-mail", "copy": "Copy",
+    "source": "The projects come straight from GitHub.", "privacy": "No cookies and no trackers.", "siteCode": "Site code"
+  }
+}

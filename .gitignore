@@ -1,2 +1,4 @@
 data/projects.json
 node_modules/
+/index.html
+/en/

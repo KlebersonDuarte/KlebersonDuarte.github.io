@@ -1,6 +1,6 @@
 # Portfólio
 
-Site de Kleberson Duarte, publicado em [klebersonduarte.github.io](https://klebersonduarte.github.io). Um mapa de metrô em que cada linha é uma área e cada estação é um projeto público.
+Site de Kleberson Duarte, publicado em [klebersonduarte.github.io](https://klebersonduarte.github.io). Um mapa de metrô em que cada linha é uma área e cada estação é um projeto público. Está em [português](https://klebersonduarte.github.io) e em [inglês](https://klebersonduarte.github.io/en/).
 
 HTML, CSS e JavaScript, sem framework e sem dependências.
 
@@ -17,6 +17,8 @@ A linha de um projeto novo vem dos tópicos do repositório, depois do nome e da
 | Para | Faça |
 |---|---|
 | escolher a linha, o texto e a ordem | adicione o projeto em `content/curated.json` |
+| escrever o mesmo texto em inglês | preencha `en` no mesmo projeto; sem ele, o site em inglês usa a descrição do GitHub |
+| mudar um texto da página | edite `content/pages.json` (página) ou `js/texts.js` (partes que se movem) |
 | esconder um repositório | use o tópico `hide-from-portfolio` ou a lista `hidden` |
 | incluir um projeto de equipe | adicione em `team`, no mesmo arquivo |
 
@@ -24,6 +26,7 @@ A linha de um projeto novo vem dos tópicos do repositório, depois do nome e da
 
 ```bash
 GITHUB_TOKEN=$(gh auth token) node scripts/build-projects.mjs
+node scripts/build-pages.mjs
 python -m http.server 8000
 ```
 

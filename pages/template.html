@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'self'">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#0d1b2a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{locale}}">
+  <meta property="og:url" content="https://klebersonduarte.github.io{{path}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{shareText}}">
+  <meta property="og:image" content="https://klebersonduarte.github.io{{shareImage}}">
+  <link rel="canonical" href="https://klebersonduarte.github.io{{path}}">
+  <link rel="alternate" hreflang="pt-BR" href="https://klebersonduarte.github.io/">
+  <link rel="alternate" hreflang="en" href="https://klebersonduarte.github.io/en/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#projetos">{{skip}}</a>
+
+  <header class="top">
+    <a class="brand" href="#inicio">Kleberson Duarte</a>
+    <nav aria-label="{{navLabel}}">
+      <a href="#projetos">{{projects}}</a>
+      <a href="#tecnologias">{{technologies}}</a>
+      <a href="#terminal">{{terminal}}</a>
+      <a href="#contato">{{contact}}</a>
+    </nav>
+    <div class="language" role="group" aria-label="{{languageLabel}}">
+      <a href="/" lang="pt-BR" hreflang="pt-BR" aria-label="Português"{{ptCurrent}}>PT</a>
+      <a href="/en/" lang="en" hreflang="en" aria-label="English"{{enCurrent}}>EN</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="intro">
+        <h1>{{headline}}</h1>
+        <p>{{intro}}</p>
+        <p class="actions">
+          <a class="button solid" href="#projetos">{{seeProjects}}</a>
+          <a class="button" href="https://www.linkedin.com/in/klebersonduarte" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="button" href="https://github.com/KlebersonDuarte" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+      <div class="map" id="map"></div>
+    </section>
+
+    <section class="projects" id="projetos" aria-labelledby="projects-title">
+      <div class="heading">
+        <h2 id="projects-title">{{projects}}</h2>
+        <p id="count" role="status"></p>
+      </div>
+      <form class="finder" id="finder" role="search">
+        <label for="query">{{searchLabel}}</label>
+        <div class="field">
+          <input id="query" type="search" placeholder="{{searchExample}}" autocomplete="off" maxlength="60">
+          <button type="button" class="tag chosen" id="chosen" hidden></button>
+        </div>
+      </form>
+      <div class="chips" id="chips" role="group" aria-label="{{chooseLine}}"></div>
+      <div id="lines"></div>
+      <noscript><p class="empty">{{noScript}} <a href="https://github.com/KlebersonDuarte?tab=repositories">github.com/KlebersonDuarte</a>.</p></noscript>
+    </section>
+
+    <section class="stack" id="tecnologias" aria-labelledby="stack-title">
+      <h2 id="stack-title">{{technologies}}</h2>
+      <p>{{stackHint}}</p>
+      <dl id="stack">
+{{stack}}
+      </dl>
+      <p>{{studies}}</p>
+    </section>
+
+    <section class="terminal" id="terminal" aria-labelledby="terminal-title">
+      <div>
+        <h2 id="terminal-title">{{terminalTitle}}</h2>
+        <p>{{terminalText}}</p>
+      </div>
+      <div class="screen" id="screen">
+        <div class="output" id="output" role="log" tabindex="0" aria-label="{{terminalOutput}}"></div>
+        <form id="prompt">
+          <label for="command">{{visitor}}:~$</label>
+          <input id="command" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80">
+        </form>
+      </div>
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="contact-title">
+      <h2 id="contact-title">{{contactTitle}}</h2>
+      <p>{{contactText}}</p>
+      <ul>
+        <li><a href="mailto:klebersonduartesantos39@gmail.com"><span>{{email}}</span>klebersonduartesantos39@gmail.com</a><button type="button" class="button" id="copy" hidden>{{copy}}</button></li>
+        <li><a href="https://www.linkedin.com/in/klebersonduarte" target="_blank" rel="noopener"><span>LinkedIn</span>linkedin.com/in/klebersonduarte</a></li>
+        <li><a href="https://github.com/KlebersonDuarte" target="_blank" rel="noopener"><span>GitHub</span>github.com/KlebersonDuarte</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p id="source">{{source}}</p>
+    <p>{{privacy}} <a href="https://github.com/KlebersonDuarte/KlebersonDuarte.github.io" target="_blank" rel="noopener">{{siteCode}}</a></p>
+  </footer>
+
+  <dialog id="details" aria-labelledby="details-title"></dialog>
+</body>
+</html>

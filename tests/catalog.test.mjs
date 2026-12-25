@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { buildCatalog, classify, firstParagraph, LINES, mergeLive, onLine, safeUrl, search } from "../js/catalog.js";
+import { buildCatalog, classify, firstParagraph, linesIn, mergeLive, onLine, safeUrl, search, withTool } from "../js/catalog.js";
 
 const NOW = Date.parse("2027-01-10T12:00:00Z");
 const curated = { hidden: ["me"], projects: { Known: { title: "Conhecido", lines: ["ia"], text: "Texto", stack: ["Go"] } }, team: [] };
@@ -9,7 +9,7 @@ const repo = (name, extra = {}) => ({ name, description: "", url: `https://githu
 const live = (name, extra = {}) => ({ name, html_url: `https://github.com/x/${name}`, private: false, fork: false, created_at: "2027-01-05T00:00:00Z", pushed_at: "2027-01-06T00:00:00Z", ...extra });
 
 test("a new public project shows up first without any manual work", () => {
-  const catalog = buildCatalog([repo("known"), repo("fresh", { description: "Kafka event API" })], curated, NOW);
+  const catalog = buildCatalog([repo("known"), repo("fresh", { description: "Kafka event API" })], curated, { now: NOW });
   assert.deepEqual(catalog.map((item) => item.id), ["fresh", "known"]);
   assert.equal(catalog[0].isNew, true);
   assert.deepEqual(catalog[0].lines, ["backend"]);
@@ -47,11 +47,11 @@ test("short words only match whole words", () => {
 });
 
 test("hidden repositories and the hide topic are respected", () => {
-  assert.equal(buildCatalog([repo("ME"), repo("b", { topics: ["hide-from-portfolio"] })], curated, NOW).length, 0);
+  assert.equal(buildCatalog([repo("ME"), repo("b", { topics: ["hide-from-portfolio"] })], curated, { now: NOW }).length, 0);
 });
 
 test("a wrong clock does not mark every project as new", () => {
-  assert.equal(buildCatalog([repo("a")], curated, Date.parse("2020-01-01"))[0].isNew, false);
+  assert.equal(buildCatalog([repo("a")], curated, { now: Date.parse("2020-01-01") })[0].isNew, false);
 });
 
 test("only https links are used", () => {
@@ -60,7 +60,7 @@ test("only https links are used", () => {
 });
 
 test("search ignores accents and matches every word", () => {
-  const catalog = buildCatalog([repo("known"), repo("other", { description: "Segurança em Python" })], curated, NOW);
+  const catalog = buildCatalog([repo("known"), repo("other", { description: "Segurança em Python" })], curated, { now: NOW });
   assert.deepEqual(search(catalog, "seguranca PYTHON").map((item) => item.id), ["other"]);
   assert.equal(search(catalog, "  ").length, 2);
   assert.equal(search(catalog, "zzz").length, 0);
@@ -76,12 +76,24 @@ test("a project without description uses the start of its README", () => {
 
 test("the written content only uses existing lines and safe links", async () => {
   const content = JSON.parse(await readFile(new URL("../content/curated.json", import.meta.url), "utf8"));
-  const ids = new Set(LINES.map((line) => line.id));
+  const ids = new Set(linesIn("pt").map((line) => line.id));
   for (const [name, item] of [...Object.entries(content.projects), ...content.team.map((item) => [item.title, item])]) {
     assert.ok(item.text && item.stack.length, name);
+    assert.ok(item.en?.text && Boolean(item.en.proof) === Boolean(item.proof), `${name} in English`);
     assert.ok(item.lines.length && item.lines.every((line) => ids.has(line)), name);
   }
   assert.ok(content.team.every((item) => safeUrl(item.url)));
-  const catalog = buildCatalog(Object.keys(content.projects).map((name) => repo(name)), content, NOW);
-  for (const line of LINES) assert.ok(onLine(catalog, line.id).length, line.id);
+  const catalog = buildCatalog(Object.keys(content.projects).map((name) => repo(name)), content, { now: NOW });
+  for (const line of linesIn("pt")) assert.ok(onLine(catalog, line.id).length, line.id);
+});
+
+test("the English list never shows Portuguese text", () => {
+  const notes = { hidden: [], team: [], projects: { a: { ...curated.projects.Known, proof: "Prova", en: { text: "Text", proof: "Proof" } }, b: { ...curated.projects.Known, proof: "Prova" } } };
+  const [a, b] = buildCatalog([repo("a"), repo("b", { description: "From GitHub" })], notes, { lang: "en", now: NOW });
+  assert.deepEqual([a.text, a.proof, b.text, b.proof], ["Text", "Proof", "From GitHub", ""]);
+});
+
+test("a technology matches the whole name only", () => {
+  const catalog = buildCatalog([repo("a", { language: "Java" }), repo("b", { language: "JavaScript" })], curated, { now: NOW });
+  assert.deepEqual(withTool(catalog, "java").map((item) => item.id), ["a"]);
 });
