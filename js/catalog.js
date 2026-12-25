@@ -1,17 +1,12 @@
-export const LINES = [
-  { id: "seguranca", name: "Segurança e redes", short: "Segurança" },
-  { id: "ia", name: "Inteligência artificial e dados", short: "IA e dados" },
-  { id: "backend", name: "Back-end", short: "Back-end" },
-  { id: "fullstack", name: "Full-stack e mobile", short: "Full-stack" },
-  { id: "nuvem", name: "Nuvem e infraestrutura", short: "Nuvem" },
-  { id: "sistemas", name: "Ferramentas, jogos e simulações", short: "Ferramentas" },
-  { id: "escola", name: "Escola e primeiros códigos", short: "Escola" },
-];
+import { TEXTS } from "./texts.js";
+
+const LINE_ORDER = ["seguranca", "ia", "backend", "fullstack", "nuvem", "sistemas", "escola"];
+export const linesIn = (lang) => LINE_ORDER.map((id) => ({ id, name: TEXTS[lang].lines[id][0], short: TEXTS[lang].lines[id][1] }));
 
 const DAY = 86_400_000;
 const NEW_FOR_DAYS = 45;
 const HIDDEN_TOPIC = "hide-from-portfolio";
-const LINE_IDS = new Set(LINES.map((line) => line.id));
+const LINE_IDS = new Set(LINE_ORDER);
 
 const WORDS = [
   ["escola", ["school", "escola", "etec", "homework", "tutorial", "curso", "aula"]],
@@ -29,7 +24,7 @@ const LANGUAGE_LINES = {
   "Jupyter Notebook": "ia", HCL: "nuvem", Bicep: "nuvem", Jinja: "nuvem",
 };
 
-const plain = (text) => String(text ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+export const plain = (text) => String(text ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 export function classify(repo) {
   const topics = (repo.topics ?? []).map(plain);
@@ -92,21 +87,22 @@ export function mergeLive(snapshot, live) {
   });
 }
 
-export function buildCatalog(repos, curated, now = Date.now()) {
+export function buildCatalog(repos, curated, { lang = "pt", now = Date.now() } = {}) {
+  const words = (note) => (lang === "en" ? { ...note, text: undefined, proof: "", ...note?.en } : note);
   const notes = new Map(Object.entries(curated.projects).map(([name, note], order) => [name.toLowerCase(), { ...note, order }]));
   const hidden = new Set(curated.hidden.map((name) => name.toLowerCase()));
 
   const automatic = repos
     .filter((repo) => !hidden.has(repo.name.toLowerCase()) && !(repo.topics ?? []).includes(HIDDEN_TOPIC))
     .map((repo) => {
-      const note = notes.get(repo.name.toLowerCase());
+      const note = words(notes.get(repo.name.toLowerCase()));
       const age = now - Date.parse(repo.createdAt);
       const lines = (note?.lines ?? classify(repo)).filter((line) => LINE_IDS.has(line));
       return {
         id: repo.name.toLowerCase(),
         title: note?.title ?? repo.name,
         text: note?.text ?? repo.description,
-        translated: Boolean(note?.text),
+        translated: Boolean(note?.text) || lang === "en",
         proof: note?.proof ?? "",
         stack: note?.stack ?? [...new Set([repo.language, ...repo.languages.map((item) => item.name)])].filter(Boolean).slice(0, 5),
         lines: lines.length ? lines : ["sistemas"],
@@ -115,13 +111,13 @@ export function buildCatalog(repos, curated, now = Date.now()) {
         pushedAt: repo.pushedAt,
         repo: safeUrl(repo.url),
         site: safeUrl(repo.homepage),
-        isNew: !note && age >= 0 && age < NEW_FOR_DAYS * DAY,
+        isNew: !notes.has(repo.name.toLowerCase()) && age >= 0 && age < NEW_FOR_DAYS * DAY,
         order: note?.order ?? Number.MAX_SAFE_INTEGER,
       };
     });
 
   const manual = curated.team.map((item, order) => ({
-    languages: [], license: "", pushedAt: "", proof: "", site: "", isNew: false, translated: true, ...item,
+    languages: [], license: "", pushedAt: "", proof: "", site: "", isNew: false, translated: true, ...words(item),
     id: item.title.toLowerCase(), repo: safeUrl(item.url), order: item.order ?? order,
   }));
 
@@ -132,11 +128,14 @@ export function buildCatalog(repos, curated, now = Date.now()) {
 
 export const onLine = (catalog, line) => catalog.filter((project) => project.lines.includes(line));
 
-export function search(catalog, query) {
+const sameTool = (left, right) => plain(left) === plain(right);
+export const withTool = (catalog, tool) => catalog.filter((project) => [...project.stack, ...project.languages.map((item) => item.name)].some((name) => sameTool(name, tool)));
+
+export function search(catalog, query, lang = "pt") {
   const words = plain(query).split(/\s+/).filter(Boolean);
   if (!words.length) return catalog;
   return catalog.filter((project) => {
-    const lines = project.lines.map((id) => LINES.find((line) => line.id === id).name);
+    const lines = project.lines.map((id) => TEXTS[lang].lines[id][0]);
     const text = plain([project.title, project.id, project.text, project.proof, ...project.stack, ...lines].join(" "));
     return words.every((word) => text.includes(word));
   });
