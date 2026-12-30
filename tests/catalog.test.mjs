@@ -97,3 +97,21 @@ test("a technology matches the whole name only", () => {
   const catalog = buildCatalog([repo("a", { language: "Java" }), repo("b", { language: "JavaScript" })], curated, { now: NOW });
   assert.deepEqual(withTool(catalog, "java").map((item) => item.id), ["a"]);
 });
+
+test("every technology on the page leads to a project", async () => {
+  const [content, pages] = await Promise.all(["content/curated.json", "content/pages.json"].map(async (path) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8"))));
+  const withoutProject = ["RabbitMQ", "Google Cloud", "Kubernetes", "Kali Linux", "Nmap", "Wireshark"];
+  const catalog = buildCatalog(Object.keys(content.projects).map((name) => repo(name)), content, { now: NOW });
+  const missing = pages.stack.flatMap(([, , tools]) => tools).filter((tool) => !withTool(catalog, tool).length);
+  assert.deepEqual(missing.sort(), withoutProject.sort());
+});
+
+test("no project repeats a technology or spells it differently from the page", async () => {
+  const [content, pages] = await Promise.all(["content/curated.json", "content/pages.json"].map(async (path) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8"))));
+  const squash = (name) => name.toLowerCase().replace(/[^a-z0-9+#]/g, "");
+  const official = new Map(pages.stack.flatMap(([, , tools]) => tools).map((tool) => [squash(tool), tool]));
+  for (const [name, { stack }] of [...Object.entries(content.projects), ...content.team.map((item) => [item.title, item])]) {
+    assert.equal(new Set(stack.map(squash)).size, stack.length, name);
+    for (const tool of stack) assert.equal(official.get(squash(tool)) ?? tool, tool, name);
+  }
+});
