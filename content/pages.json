@@ -1,12 +1,13 @@
 {
   "stack": [
-    ["backend", { "pt": "Linguagens", "en": "Languages" }, ["Java", "C#", "Python", "TypeScript", "JavaScript", "PHP", "Go", "Rust", "C++", "Kotlin", "Dart", "SQL"]],
-    ["backend", { "pt": "Back-end", "en": "Back-end" }, ["Spring Boot", ".NET", "NestJS", "Node.js", "FastAPI", "Kafka", "RabbitMQ"]],
+    ["backend", { "pt": "Linguagens", "en": "Languages" }, ["Java", "C#", "Python", "TypeScript", "JavaScript", "PHP", "Go", "Rust", "C++", "Kotlin", "Dart", "Elixir", "SQL"]],
+    ["backend", { "pt": "Back-end", "en": "Back-end" }, ["Spring Boot", ".NET", "NestJS", "Node.js", "Express", "FastAPI", "Kafka", "RabbitMQ"]],
     ["fullstack", { "pt": "Front-end e mobile", "en": "Front-end and mobile" }, ["React", "Next.js", "Angular", "Tailwind CSS", "Flutter", "React Native", "Android"]],
-    ["sistemas", { "pt": "Bancos de dados", "en": "Databases" }, ["PostgreSQL", "SQL Server", "MySQL", "Redis", "pgvector", "Firebase"]],
-    ["nuvem", { "pt": "Nuvem e infraestrutura", "en": "Cloud and infrastructure" }, ["Azure", "Google Cloud", "Docker", "Kubernetes", "GitHub Actions", "Linux", "Ansible", "Nginx", "Apache"]],
-    ["ia", { "pt": "Inteligência artificial", "en": "Artificial intelligence" }, ["LangGraph", "MCP", "RAG", "Ollama", "PyTorch", "scikit-learn", "MLflow"]],
-    ["seguranca", { "pt": "Segurança", "en": "Security" }, ["Kali Linux", "Nmap", "Wireshark", "Scapy", "Semgrep", "Keycloak", "JWT", "OWASP Top 10"]]
+    ["sistemas", { "pt": "Bancos de dados", "en": "Databases" }, ["PostgreSQL", "SQL Server", "MySQL", "SQLite", "Redis", "pgvector", "Firebase"]],
+    ["nuvem", { "pt": "Nuvem e infraestrutura", "en": "Cloud and infrastructure" }, ["Azure", "Bicep", "Google Cloud", "Docker", "Kubernetes", "GitHub Actions", "Linux", "Ansible", "Nginx", "Apache", "OpenTelemetry", "Grafana"]],
+    ["ia", { "pt": "Inteligência artificial", "en": "Artificial intelligence" }, ["LangGraph", "MCP", "RAG", "Ollama", "PyTorch", "Transformers", "scikit-learn", "OpenCV", "YOLO", "MLflow"]],
+    ["seguranca", { "pt": "Segurança", "en": "Security" }, ["Kali Linux", "Nmap", "Wireshark", "Scapy", "Semgrep", "Gitleaks", "Trivy", "Keycloak", "JWT", "OWASP Top 10"]],
+    ["sistemas", { "pt": "Testes", "en": "Testing" }, ["Testcontainers", "Playwright", "k6"]]
   ],
   "pt": {
     "lang": "pt-BR", "locale": "pt_BR", "path": "/", "shareImage": "/assets/share.png",
