@@ -100,7 +100,7 @@ test("a technology matches the whole name only", () => {
 
 test("every technology on the page leads to a project", async () => {
   const [content, pages] = await Promise.all(["content/curated.json", "content/pages.json"].map(async (path) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8"))));
-  const withoutProject = ["RabbitMQ", "Kubernetes", "Kali Linux", "Nmap", "Wireshark"];
+  const withoutProject = ["Kubernetes", "Kali Linux", "Nmap", "Wireshark"];
   const catalog = buildCatalog(Object.keys(content.projects).map((name) => repo(name)), content, { now: NOW });
   const missing = pages.stack.flatMap(([, , tools]) => tools).filter((tool) => !withTool(catalog, tool).length);
   assert.deepEqual(missing.sort(), withoutProject.sort());
